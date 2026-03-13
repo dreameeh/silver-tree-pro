@@ -88,10 +88,10 @@ document.addEventListener('alpine:init', () => {
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         // Direct counter initialization as fallback
-        const counters = ['tm-counter', 'va-counter', 'pv-counter'];
-        counters.forEach(id => {
-            const element = document.getElementById(id);
-            if (element && element._x_dataStack) {
+        // Use querySelectorAll to handle duplicate IDs
+        const counterElements = document.querySelectorAll('[id*="counter"]');
+        counterElements.forEach(element => {
+            if (element._x_dataStack) {
                 const alpineComponent = Alpine.$data(element);
                 if (alpineComponent && !alpineComponent.started) {
                     alpineComponent.startCounting();

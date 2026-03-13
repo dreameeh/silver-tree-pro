@@ -9,8 +9,8 @@
         content="Discover how Silver Tree helped a fashion entrepreneur overcome homelessness and build a successful business. Read this inspiring case study of business transformation through strategic consulting and dedicated support.">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="apple-touch-icon" href="images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="apple-touch-icon" href="/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -70,7 +70,7 @@
     <div class="mx-auto px-0 md:px-6 bg-light-text">
 
         <section class="min-h-screen flex items-center justify-center py-12 md:py-20 relative overflow-hidden"
-            style="background-image: url('./images/silver-tree-right.png'); background-size: cover; background-position: center; width: 100vw; margin-left: calc(-50vw + 50%);">
+            style="background-image: url('/images/silver-tree-right.png'); background-size: cover; background-position: center; width: 100vw; margin-left: calc(-50vw + 50%);">
 
             <div class="container mx-auto px-4 md:px-6 relative z-10">
                 <div class="text-center max-w-full mx-auto">
@@ -97,7 +97,7 @@
 
                             <div
                                 class="rounded-xl md:rounded-2xl overflow-hidden shadow-lg bg-light-text aspect-video md:aspect-[4/3] flex items-center justify-center order-1 md:order-2 md:w-3/4 md:mx-auto">
-                                <img src="images/case-studies.jpg" alt="Case Study Paperwork and Charts"
+                                <img src="/images/case-studies.jpg" alt="Case Study Paperwork and Charts"
                                     class="w-full h-full object-cover">
                             </div>
 
@@ -115,26 +115,24 @@
                 <section
                     class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-cs3 p-6 md:p-16 rounded-[2.5rem] md:rounded-[3rem] shadow-lg border-b-8 border-s4 overflow-hidden">
 
-                    <div id="tm-counter" x-data="{ 
-                                                count: 0, 
-                                                target: 2500, 
-                                                increment: 50, 
-                                                interval: 20, 
-                                                started: false,
-                                                startCounting() {
-                                                    let current = 0;
-                                                    let timer = setInterval(() => { 
-                                                        if(current < this.target) { 
-                                                            current += this.increment; 
-                                                            this.count = current; 
-                                                        } else { 
-                                                            this.count = this.target; 
-                                                            clearInterval(timer); 
-                                                        } 
-                                                    }, this.interval);
-                                                }
-                                            }"
-                        class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative">
+                    <div class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative"
+                        x-data="{ count: 0, target: 2500, increment: 50, interval: 20, started: false }"
+                        id="counter-tm"
+                        x-on:start-counter.window="
+                            if ($el.id === $event.detail.id && !started) {
+                                started = true;
+                                let current = 0;
+                                let timer = setInterval(() => {
+                                    if (current < target) {
+                                        current += increment;
+                                        count = current;
+                                    } else {
+                                        count = target;
+                                        clearInterval(timer);
+                                    }
+                                }, interval);
+                            }
+                        ">
 
                         <div class="absolute top-4 right-6 opacity-10 font-serif text-6xl"></div>
 
@@ -240,26 +238,24 @@
                 <section
                     class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-cs4 p-6 md:p-16 rounded-[2.5rem] md:rounded-[3rem] lg:shadow-xl border-b-8 border-s2 overflow-hidden">
 
-                    <div id="va-counter" x-data="{ 
-                                                count: 0, 
-                                                target: 700, 
-                                                increment: 10, 
-                                                interval: 20, 
-                                                started: false,
-                                                startCounting() {
-                                                    let current = 0;
-                                                    let timer = setInterval(() => { 
-                                                        if(current < this.target) { 
-                                                            current += this.increment; 
-                                                            this.count = current; 
-                                                        } else { 
-                                                            this.count = this.target; 
-                                                            clearInterval(timer); 
-                                                        } 
-                                                    }, this.interval);
-                                                }
-                                            }"
-                        class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative">
+                    <div class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative"
+                        x-data="{ count: 0, target: 700, increment: 10, interval: 20, started: false }"
+                        id="counter-va"
+                        x-on:start-counter.window="
+                            if ($el.id === $event.detail.id && !started) {
+                                started = true;
+                                let current = 0;
+                                let timer = setInterval(() => {
+                                    if (current < target) {
+                                        current += increment;
+                                        count = current;
+                                    } else {
+                                        count = target;
+                                        clearInterval(timer);
+                                    }
+                                }, interval);
+                            }
+                        ">
 
                         <div class="absolute top-4 right-6 opacity-10 font-serif text-6xl"></div>
 
@@ -362,26 +358,24 @@
                 <section
                     class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-cs6 p-6 md:p-16 rounded-[2.5rem] md:rounded-[3rem] lg:shadow-xl border-b-8 border-s1 overflow-hidden">
 
-                    <div id="pv-counter" x-data="{ 
-                                                count: 0, 
-                                                target: 400, 
-                                                increment: 8, 
-                                                interval: 20, 
-                                                started: false,
-                                                startCounting() {
-                                                    let current = 0;
-                                                    let timer = setInterval(() => { 
-                                                        if(current < this.target) { 
-                                                            current += this.increment; 
-                                                            this.count = current; 
-                                                        } else { 
-                                                            this.count = this.target; 
-                                                            clearInterval(timer); 
-                                                        } 
-                                                    }, this.interval);
-                                                }
-                                            }"
-                        class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative">
+                    <div class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative"
+                        x-data="{ count: 0, target: 400, increment: 8, interval: 20, started: false }"
+                        id="counter-pv"
+                        x-on:start-counter.window="
+                            if ($el.id === $event.detail.id && !started) {
+                                started = true;
+                                let current = 0;
+                                let timer = setInterval(() => {
+                                    if (current < target) {
+                                        current += increment;
+                                        count = current;
+                                    } else {
+                                        count = target;
+                                        clearInterval(timer);
+                                    }
+                                }, interval);
+                            }
+                        ">
 
                         <div class="absolute top-4 right-6 opacity-10 font-serif text-6xl"></div>
 
@@ -488,26 +482,24 @@
                 <section
                     class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-cs2 p-6 md:p-16 rounded-[2.5rem] md:rounded-[3rem] lg:shadow-xl border-b-8 border-s6 overflow-hidden">
 
-                    <div id="pv-counter" x-data="{ 
-                                                                    count: 0, 
-                                                                    target: 400, 
-                                                                    increment: 8, 
-                                                                    interval: 20, 
-                                                                    started: false,
-                                                                    startCounting() {
-                                                                        let current = 0;
-                                                                        let timer = setInterval(() => { 
-                                                                            if(current < this.target) { 
-                                                                                current += this.increment; 
-                                                                                this.count = current; 
-                                                                            } else { 
-                                                                                this.count = this.target; 
-                                                                                clearInterval(timer); 
-                                                                            } 
-                                                                        }, this.interval);
-                                                                    }
-                                                                }"
-                        class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative">
+                    <div class="lg:col-span-5 bg-white p-10 md:p-12 rounded-[2rem] shadow-xl text-center lg:order-2 self-center border-b-8 border-copper relative"
+                        x-data="{ count: 0, target: 400, increment: 8, interval: 20, started: false }"
+                        id="counter-pv-2"
+                        x-on:start-counter.window="
+                            if ($el.id === $event.detail.id && !started) {
+                                started = true;
+                                let current = 0;
+                                let timer = setInterval(() => {
+                                    if (current < target) {
+                                        current += increment;
+                                        count = current;
+                                    } else {
+                                        count = target;
+                                        clearInterval(timer);
+                                    }
+                                }, interval);
+                            }
+                        ">
 
                         <div class="absolute top-4 right-6 opacity-10 font-serif text-6xl"></div>
 
@@ -621,8 +613,23 @@
     <!-- Footer will be injected here -->
     <div id="footer-placeholder"></div>
 
-    <script type="module" src="./src/js/components.js"></script>
-    <script type="module" src="./src/js/main.js"></script>
+    <script type="module" src="/src/js/components.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        window.dispatchEvent(new CustomEvent('start-counter', { 
+                            detail: { id: entry.target.id } 
+                        }));
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            document.querySelectorAll('[id^=counter-]').forEach(el => observer.observe(el));
+        });
+    </script>
 
 </body>
 

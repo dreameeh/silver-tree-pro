@@ -177,7 +177,7 @@ nav ul a {
   margin-left: calc(-50vw + 50%);
   background-image:
     linear-gradient(to right, #f7f5f3 0%, #f7f5f3 50%, rgba(247, 245, 243, 1) 60%, rgba(247, 245, 243, 0.3) 85%, transparent 100%),
-    url('../images/silver-tree-right.png');
+    url('/images/silver-tree-right.png');
   background-size: 100% 100%, 40% 100%;
   background-position: left center, right center;
   background-repeat: no-repeat;
@@ -490,7 +490,7 @@ box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   margin-left: calc(-50vw + 50%);
   background-image:
     linear-gradient(to left, #f7f5f3 0%, #f7f5f3 50%, rgba(247, 245, 243, 1) 60%, rgba(247, 245, 243, 0.3) 85%, transparent 100%),
-    url('../images/silver-tree-right.png');
+    url('/images/silver-tree-right.png');
   background-size: 100% 100%, 40% 100%;
   background-position: right center, left center;
   background-repeat: no-repeat;
@@ -578,7 +578,7 @@ box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 /* CTA SECTION */
 .cta-section {
   padding: 80px 8%;
-  background-image: url('../images/get-started.jpg');
+  background-image: url('/images/get-started.jpg');
   background-size: cover;
   background-position: center;
   width: 100vw;

@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://silvertree.pro/sitemap.xml
+Sitemap: https://www.silvertree.pro/sitemap.xml
 
 # Block common bot directories
 Disallow: /admin/

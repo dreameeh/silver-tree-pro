@@ -1,3 +1,5 @@
+import '../css/main.css';
+
 // BADGE ANIMATION FUNCTIONALITY
 function initBadgeAnimation() {
     const badgeContainer = document.querySelector(".badges");
@@ -80,6 +82,24 @@ document.addEventListener('alpine:init', () => {
     setTimeout(() => {
         initCaseStudyCounters();
     }, 100);
+});
+
+// Also initialize counters directly when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        // Direct counter initialization as fallback
+        const counters = ['tm-counter', 'va-counter', 'pv-counter'];
+        counters.forEach(id => {
+            const element = document.getElementById(id);
+            if (element && element._x_dataStack) {
+                const alpineComponent = Alpine.$data(element);
+                if (alpineComponent && !alpineComponent.started) {
+                    alpineComponent.startCounting();
+                    alpineComponent.started = true;
+                }
+            }
+        });
+    }, 500);
 });
 
 // TESTIMONIAL SLIDER FUNCTIONALITY
